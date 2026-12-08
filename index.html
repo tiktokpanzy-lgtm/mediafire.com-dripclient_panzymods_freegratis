@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>Panzy Download Center</title>
+<style>
+:root{--blue:#087cf0;--cyan:#39c4ff;--navy:#071a35;--ink:#10243d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f3f7fc}
+.topbar{height:86px;background:#fff;border-bottom:1px solid #e5edf6;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px;color:#0875e8;font-size:19px}
+.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#0875e8,#36c5ff);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 5px 14px #0875e844}
+.lang{background:#f1f5fa;border:1px solid #e6edf5;border-radius:10px;padding:10px 13px;font-size:20px}
+main{width:min(100% - 34px,680px);margin:0 auto;padding-top:clamp(175px,44vh,420px);padding-bottom:55px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:#6b829c;margin:0 0 12px 4px}
+.download-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:23px 20px;min-height:142px;border-radius:17px 17px 0 0;background:linear-gradient(115deg,#0568dc 0%,#087ff4 55%,#25a9fa 100%);color:#fff;text-decoration:none;box-shadow:0 12px 28px #086ed52b;cursor:pointer}
+.download-card:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff22;border-radius:50%;right:-60px;top:-95px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 46px #ffffff08}
+.file-icon{position:relative;z-index:1;flex:0 0 67px;width:67px;height:78px;border-radius:10px;background:linear-gradient(145deg,#ffcf52 0 35%,#fff 35%);box-shadow:0 5px 14px #003b873c}
+.file-icon:after{content:"ZIP";position:absolute;left:0;right:0;bottom:9px;text-align:center;color:#2877c8;font-size:15px;font-weight:900;letter-spacing:1px}
+.file-info{position:relative;z-index:1;min-width:0;flex:1}
+.file-title{font-size:clamp(17px,4vw,25px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px}
+.file-subtitle{font-size:14px;color:#d9edff;margin-top:10px}
+.dl-icon{position:relative;z-index:1;font-size:34px;font-weight:700;padding:0 4px}
+.card-footer{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 12px;background:#10233c;color:#c6d3e3;border-radius:0 0 17px 17px;font-size:13px}
+.speed-tag{background:#087cf0;color:white;font-weight:800;padding:9px 12px;border-radius:8px;font-size:12px;letter-spacing:.3px}
+.note{text-align:center;color:#7b8da3;font-size:13px;line-height:1.55;margin:24px 10px 36px}
+.tutorial-wrap{border:1px solid #e2eaf3;background:#fff;border-radius:14px;padding:17px 18px;box-shadow:0 6px 20px #19395c0a}
+.tutorial-label{font-size:10px;letter-spacing:1.7px;color:#8294a8;font-weight:800;margin-bottom:8px}
+.tutorial{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:#0875e8;font-size:15px;font-weight:900}
+.tutorial span:last-child{font-size:22px}
+.modal-bg{position:fixed;inset:0;z-index:20;background:#06162bd9;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:17px}
+.modal-bg.show{display:flex}
+.modal{width:min(100%,450px);background:#fff;border-radius:21px;overflow:hidden;box-shadow:0 25px 80px #0006;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{padding:24px 22px 20px;background:linear-gradient(120deg,#071a35,#0b3e78);color:#fff;position:relative}
+.modal-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#80caff;margin-bottom:9px}
+.modal-head h2{font-size:21px;line-height:1.28;margin:0;font-weight:900}
+.modal-head p{font-size:12px;line-height:1.5;color:#c5ddf3;margin:9px 0 0}
+.modal-body{padding:18px 19px 20px}
+.steps{display:grid;gap:10px}
+.step-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid #e3ebf4;border-radius:12px;background:#f9fbfe;color:#16324f;text-decoration:none;transition:.15s}
+.step-link.done{border-color:#8ed5b2;background:#f0fff7}
+.step-icon{width:37px;height:37px;border-radius:10px;background:#e5f2ff;color:#0875e8;display:grid;place-items:center;font-size:18px;font-weight:900;flex:0 0 37px}
+.step-copy{min-width:0;flex:1}
+.step-title{font-size:12px;font-weight:900;line-height:1.3}
+.step-sub{font-size:10px;color:#8091a5;margin-top:4px}
+.step-status{font-size:10px;font-weight:900;color:#0875e8;white-space:nowrap}
+.step-link.done .step-status{color:#15945c}
+.continue{display:block;width:100%;border:0;border-radius:11px;margin-top:15px;padding:15px 12px;background:#087cf0;color:#fff;font-weight:900;font-size:14px;text-align:center;text-decoration:none;opacity:.42;pointer-events:none}
+.continue.ready{opacity:1;pointer-events:auto;box-shadow:0 7px 18px #087cf044}
+.hint{text-align:center;font-size:10px;color:#8a9aad;line-height:1.5;margin:11px 4px 0}
+@media(max-width:420px){.topbar{height:76px;padding:0 16px}.brand{font-size:17px}main{width:calc(100% - 30px)}.download-card{gap:13px;padding:19px 14px;min-height:126px}.file-icon{width:58px;height:70px;flex-basis:58px}.file-title{font-size:17px}.file-subtitle{font-size:12px}.modal-head{padding:21px 19px 17px}.modal-head h2{font-size:19px}.modal-body{padding:15px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">P</span><span>PANZY DOWNLOAD</span></div>
+  <div class="lang" aria-label="Bahasa Indonesia">🇮🇩</div>
+</header>
+
+<main>
+  <div class="eyebrow">DOWNLOAD CENTER</div>
+  <a class="download-card" href="#" id="downloadTrigger">
+    <div class="file-icon" aria-hidden="true"></div>
+    <div class="file-info">
+      <div class="file-title">NEW DRIP CLIENT CRAC...</div>
+      <div class="file-subtitle">Download file · 13.51 MB</div>
+    </div>
+    <div class="dl-icon" aria-hidden="true">↓</div>
+  </a>
+  <div class="card-footer"><span>Download bermasalah?</span><span class="speed-tag">BUKA TUTORIAL</span></div>
+  <p class="note">Tekan area download untuk melanjutkan. Ikuti langkah pada jendela konfirmasi yang muncul.</p>
+
+  <div class="tutorial-wrap">
+    <div class="tutorial-label">PANDUAN DOWNLOAD</div>
+    <a class="tutorial" href="https://youtu.be/0GkQlsB-r-Y?si=aLD3A5xGsZmLLgf3" target="_blank" rel="noopener noreferrer">
+      <span>TUTORIAL LEWATIN LINK</span><span>↗</span>
+    </a>
+  </div>
+</main>
+
+<div class="modal-bg" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <section class="modal">
+    <div class="modal-head">
+      <div class="modal-kicker">SATU LANGKAH LAGI</div>
+      <h2 id="modalTitle">JOIN SALURAN UNTUK MELANJUTKAN DOWNLOADING</h2>
+      <p>Buka keempat tautan di bawah. Setelah semuanya dibuka, tombol lanjut download akan aktif.</p>
+    </div>
+    <div class="modal-body">
+      <div class="steps">
+        <a class="step-link" href="https://whatsapp.com/channel/0029VbChfnY89injSFZ3112S/2584" target="_blank" rel="noopener noreferrer" data-step="0">
+          <span class="step-icon">W</span><span class="step-copy"><span class="step-title">SALURAN PT PANZYMODS</span><span class="step-sub">Buka saluran WhatsApp</span></span><span class="step-status">BUKA ↗</span>
+        </a>
+
+        <a class="step-link" href="https://whatsapp.com/channel/0029VbCeE8n65yDEcAG8mW2w" target="_blank" rel="noopener noreferrer" data-step="1">
+          <span class="step-icon">W</span><span class="step-copy"><span class="step-title">SALURAN BERBAGI FILE DAN CIT GRATIS</span><span class="step-sub">Buka saluran WhatsApp</span></span><span class="step-status">BUKA ↗</span>
+        </a>
+        <a class="step-link" href="https://whatsapp.com/channel/0029VbCeE8n65yDEcAG8mW2w" target="_blank" rel="noopener noreferrer" data-step="2">
+          <span class="step-icon">W</span><span class="step-copy"><span class="step-title">SALURAN FILE VIP DAN FREE</span><span class="step-sub">Buka saluran WhatsApp</span></span><span class="step-status">BUKA ↗</span>
+        </a>
+        <a class="step-link" href="https://vt.tiktok.com/ZSso2f9QF/" target="_blank" rel="noopener noreferrer" data-step="3">
+          <span class="step-icon">♪</span><span class="step-copy"><span class="step-title">FOLLOW TIKTOK</span><span class="step-sub">Buka profil TikTok</span></span><span class="step-status">BUKA ↗</span>
+        </a>
+      </div>
+      <a class="continue" id="continueDownload" href="https://move2link.co/b47106d" target="_blank" rel="noopener noreferrer" aria-disabled="true">LANJUTKAN DOWNLOAD →</a>
+      <p class="hint">Status hanya menandai tautan sudah dibuka. Halaman ini tidak dapat memverifikasi apakah kamu benar-benar sudah join atau follow.</p>
+    </div>
+  </section>
+</div>
+<script>
+const modal=document.getElementById('joinModal');
+const trigger=document.getElementById('downloadTrigger');
+const continueBtn=document.getElementById('continueDownload');
+const steps=[...document.querySelectorAll('[data-step]')];
+const opened=new Set();
+trigger.addEventListener('click',e=>{e.preventDefault();modal.classList.add('show')});
+steps.forEach(link=>{
+  link.addEventListener('click',()=>{
+    const id=link.dataset.step;
+    opened.add(id);
+    link.classList.add('done');
+    link.querySelector('.step-status').textContent='✓ DIBUKA';
+    if(opened.size===4){
+      continueBtn.classList.add('ready');
+      continueBtn.setAttribute('aria-disabled','false');
+    }
+  });
+});
+continueBtn.addEventListener('click',e=>{
+  if(opened.size!==4){e.preventDefault();return;}
+});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+</script>
+</body>
+</html>
